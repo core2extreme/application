@@ -1,0 +1,277 @@
+\documentclass[10pt,a4paper]{article}
+
+% =========================================
+% Pakete
+% =========================================
+\usepackage[ngerman]{babel}
+\usepackage[a4paper,margin=1.45cm]{geometry}
+\usepackage{fontspec}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{ragged2e}
+
+% =========================================
+% Schrift
+% =========================================
+\setmainfont{Inter}
+
+% =========================================
+% Farben
+% =========================================
+\definecolor{primary}{RGB}{18,24,38}
+\definecolor{accent}{RGB}{0,118,150}
+\definecolor{textgray}{RGB}{105,105,105}
+
+% =========================================
+% Globales Layout
+% =========================================
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1.02}
+
+% =========================================
+% Überschriften
+% =========================================
+\titleformat{\section}
+  {\Large\bfseries\color{primary}}
+  {}
+  {0pt}
+  {}[\vspace{3pt}\color{accent}\titlerule\vspace{5pt}]
+
+\titlespacing*{\section}{0pt}{12pt}{6pt}
+
+% =========================================
+% Listenstil
+% =========================================
+\setlist[itemize]{
+  leftmargin=3.45cm,
+  labelsep=0.45em,
+  itemsep=1pt,
+  topsep=2pt,
+  parsep=0pt,
+  partopsep=0pt
+}
+
+% =========================================
+% Hilfsmaße
+% =========================================
+\newlength{\datewidth}
+\setlength{\datewidth}{2.45cm}
+\newlength{\contentwidth}
+\setlength{\contentwidth}{\dimexpr\textwidth-\datewidth-0.8cm\relax}
+
+\newcommand{\daterange}[2]{#1~--~#2}
+
+% =========================================
+% CV-Einträge
+% =========================================
+\newcommand{\cventry}[3]{%
+  \noindent
+  \makebox[\datewidth][r]{\textcolor{textgray}{#1}}%
+  \hspace{0.8cm}%
+  \parbox[t]{\contentwidth}{\textbf{#2}}\par
+  #3
+  \vspace{4pt}
+}
+
+\newcommand{\simpleentry}[3]{%
+  \noindent
+  \makebox[\datewidth][r]{\textcolor{textgray}{#1}}%
+  \hspace{0.8cm}%
+  \parbox[t]{\contentwidth}{\textbf{#2}\\[-1pt]#3}\par
+  \vspace{4pt}
+}
+
+\newcommand{\skillentry}[2]{%
+  \noindent
+  \makebox[\datewidth][r]{\textcolor{textgray}{#1}}%
+  \hspace{0.8cm}%
+  \parbox[t]{\contentwidth}{#2}\par
+  \vspace{3pt}
+}
+
+% =========================================
+% Dokument
+% =========================================
+\begin{document}
+
+% =========================================
+% Kopf
+% =========================================
+{\fontsize{22}{24}\selectfont\bfseries\color{primary} Doug Heffernan}
+
+\vspace{4pt}
+{\large\color{accent}Paketzusteller / Transport und Logistik}
+
+\vspace{10pt}
+
+\begin{tabular}{@{}p{2.45cm}p{\dimexpr\textwidth-2.45cm\relax}@{}}
+\textcolor{textgray}{E-Mail}   & \href{mailto:doug.heffernan@example.com}{doug.heffernan@example.com} \\
+\textcolor{textgray}{Telefon}  & +1 718 555 0142 \\
+\textcolor{textgray}{Ort}      & Queens, New York, USA \\
+\textcolor{textgray}{LinkedIn} & linkedin.com/in/beispielprofil \\
+\end{tabular}
+
+% =========================================
+% Profil
+% =========================================
+\section*{Profil}
+
+Erfahrener Paketzusteller mit Schwerpunkt auf Transport,
+Auslieferung und Kundenservice im urbanen Raum.
+Langjährige Erfahrung in der Tourenplanung, Warenlogistik
+und termingerechten Zustellung von Sendungen sowie
+fundierte Ortskenntnisse im Großraum New York.
+
+% =========================================
+% Berufserfahrung
+% =========================================
+\section*{Berufserfahrung}
+
+\cventry{\daterange{01/2018}{heute}}
+{Senior Paketzusteller, International Parcel Service (IPS), Queens}
+{
+\begin{itemize}
+  \item Eigenständige Durchführung täglicher Zustelltouren
+  \item Planung und Optimierung von Auslieferungsrouten
+  \item Bearbeitung von Kundenanfragen und Reklamationen
+  \item Sicherstellung der termingerechten Paketzustellung
+  \item Einarbeitung und Unterstützung neuer Zusteller
+\end{itemize}
+}
+
+\cventry{\daterange{06/2010}{12/2017}}
+{Paketzusteller, International Parcel Service (IPS), Queens}
+{
+\begin{itemize}
+  \item Zustellung und Abholung von Paketen im Stadtgebiet
+  \item Be- und Entladung von Lieferfahrzeugen
+  \item Dokumentation von Zustellungen und Retouren
+  \item Einhaltung betrieblicher Sicherheitsstandards
+\end{itemize}
+}
+
+\cventry{\daterange{09/2002}{05/2010}}
+{Auslieferungsfahrer, International Parcel Service (IPS), New York}
+{
+\begin{itemize}
+  \item Transport von Waren und Expresssendungen
+  \item Überprüfung von Lieferdokumenten
+  \item Koordination mit der Disposition
+  \item Durchführung täglicher Fahrzeugkontrollen
+  \item Persönliche Betreuung von Geschäftskunden
+\end{itemize}
+}
+
+\cventry{\daterange{04/1998}{08/2002}}
+{Paketzusteller, International Parcel Service (IPS), Queens}
+{
+\begin{itemize}
+  \item Auslieferung von Privat- und Geschäftssendungen
+  \item Sortierung und Vorbereitung täglicher Lieferungen
+\end{itemize}
+}
+
+\cventry{\daterange{02/1996}{03/1998}}
+{Lagermitarbeiter, International Parcel Service (IPS), Queens}
+{
+\begin{itemize}
+  \item Warenannahme und Paketverteilung
+  \item Kommissionierung und Versandvorbereitung
+\end{itemize}
+}
+
+\cventry{\daterange{10/1994}{01/1996}}
+{Lieferfahrer, Queens Express Delivery, New York}
+{
+\begin{itemize}
+  \item Durchführung regionaler Kurier- und Lieferfahrten
+\end{itemize}
+}
+
+\cventry{\daterange{04/1992}{09/1994}}
+{Transportmitarbeiter, Brooklyn Distribution Services}
+{
+\begin{itemize}
+  \item Unterstützung bei Transport und Warenumschlag
+  \item Ladungssicherung und Fahrzeugbeladung
+\end{itemize}
+}
+
+\cventry{\daterange{10/1990}{03/1992}}
+{Lagerhelfer, Manhattan Parcel Logistics}
+{
+\begin{itemize}
+  \item Warenkontrolle und Sortierung von Sendungen
+  \item Unterstützung bei Inventuren und Bestandsprüfungen
+\end{itemize}
+}
+
+\cventry{\daterange{06/1988}{09/1990}}
+{Service-Mitarbeiter, Queens Neighborhood Market}
+{
+\begin{itemize}
+  \item Kundenbetreuung, Warenannahme und Lagerorganisation
+\end{itemize}
+}
+
+% =========================================
+% Ausbildung
+% =========================================
+\section*{Ausbildung}
+
+\simpleentry{1996}
+{International Parcel Service (IPS)}
+{Betriebliche Weiterbildung Transport und Logistik}
+
+\simpleentry{1990}
+{Queens Vocational Training Center}
+{Grundlagen der Lagerwirtschaft und Warenlogistik}
+
+\simpleentry{1988}
+{Queens High School}
+{High School Diploma}
+
+% =========================================
+% Zertifikate
+% =========================================
+\section*{Zertifikate}
+
+\simpleentry{}
+{Defensive Driving Training}
+{Verkehrssicherheit und defensive Fahrweise}
+
+\simpleentry{}
+{Occupational Safety Training}
+{Arbeitssicherheit, Ladungssicherung und Unfallprävention}
+
+% =========================================
+% Kenntnisse
+% =========================================
+\section*{Kenntnisse}
+
+\skillentry{Logistik}{Paketzustellung, Warenumschlag, Kommissionierung, Tourenplanung}
+\skillentry{Arbeitsmittel}{Handscanner, Navigationsgeräte, Transportfahrzeuge}
+\skillentry{Organisation}{Zeitmanagement, Routenoptimierung, Lieferdokumentation}
+\skillentry{Sprachen}{Englisch (Muttersprache)}
+\skillentry{Sonstiges}{US-Führerschein, Ortskenntnisse New York}
+
+% =========================================
+% Interessen
+% =========================================
+\section*{Interessen}
+
+\skillentry{}{American Football, Bowling, Baseball, Grillen und Fernsehen}
+
+% =========================================
+% Hinweis
+% =========================================
+\vspace{8pt}
+{\footnotesize\color{textgray}
+Fiktiver Musterlebenslauf zur Demonstration des Dokumentenlayouts.
+Sämtliche beruflichen Angaben dienen ausschließlich als Beispieldaten.}
+
+\end{document}
